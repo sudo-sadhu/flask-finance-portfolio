@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote Search
+{% endblock %}
+
+{% block main %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card-glass">
+                <h2 class="text-center mb-4">Stock <span class="accent-color">Lookup</span></h2>
+                <form action="/quote" method="post">
+                    <div class="mb-4">
+                        <label for="symbol" class="form-label text-muted-custom">Stock Symbol</label>
+                        <input autocomplete="off" autofocus class="form-control" id="symbol" name="symbol" placeholder="e.g., MSFT, GOOG, NVDA" type="text" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" type="submit">Search Market Quote</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

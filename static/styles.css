@@ -1,0 +1,194 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f0c1b 0%, #15102a 50%, #06020f 100%);
+    --panel-bg: rgba(25, 20, 45, 0.45);
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --accent-blue: #3b82f6;
+    --accent-teal: #14b8a6;
+    --accent-glow: rgba(59, 130, 246, 0.4);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Floating Frosted Navbar */
+.navbar {
+    background: rgba(15, 12, 27, 0.7) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 0.8rem 1rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+.accent-color {
+    background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-teal) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-primary) !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.logout-btn {
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 6px;
+    padding: 0.25rem 0.75rem !important;
+    color: #ef4444 !important;
+    transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171 !important;
+    border-color: rgba(239, 68, 68, 0.6);
+}
+
+/* Glassmorphic Panel Cards */
+.card-glass {
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 2.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-glass:hover {
+    box-shadow: 0 8px 32px 0 rgba(59, 130, 246, 0.15);
+}
+
+/* Modern Form Controls */
+.form-control, .form-select {
+    background: rgba(15, 12, 27, 0.5);
+    border: 1px solid var(--panel-border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(15, 12, 27, 0.7);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 10px var(--accent-glow);
+    color: var(--text-primary);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* Glass Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-blue) 0%, #2563eb 100%);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.5);
+}
+
+/* Modern Tables */
+.table-glass-container {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-glass {
+    color: var(--text-primary) !important;
+    margin-bottom: 0;
+    background: transparent !important;
+}
+
+.table-glass th {
+    background: rgba(15, 12, 27, 0.6) !important;
+    color: var(--text-secondary) !important;
+    border-bottom: 2px solid var(--panel-border);
+    padding: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.table-glass td {
+    background: transparent !important;
+    border-bottom: 1px solid var(--panel-border);
+    padding: 1.2rem 1rem;
+    vertical-align: middle;
+}
+
+.table-glass tr:last-child td {
+    border-bottom: none;
+}
+
+.table-hover tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Typography elements */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.text-muted-custom {
+    color: var(--text-secondary);
+}
+
+/* Alerts */
+.custom-alert {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border: 1px solid rgba(59, 130, 246, 0.3) !important;
+    color: #93c5fd !important;
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+}
+
+/* Apology Layout styling */
+.apology-card {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.apology-code {
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

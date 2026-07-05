@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Apology
+{% endblock %}
+
+{% block main %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card-glass apology-card">
+                <div class="apology-code">{{ top }}</div>
+                <h3 class="text-danger mb-3">Operation Error</h3>
+                <div class="alert custom-alert font-monospace py-3 mb-4">
+                    {{ bottom }}
+                </div>
+                <button class="btn btn-primary px-4" onclick="history.back();">Return to Previous Page</button>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h2>Investment <span class="accent-color">Dashboard</span></h2>
+            <p class="text-secondary">Overview of your current stock holdings and account value.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <h3 class="mb-0 text-info">Net Worth: {{ total | usd }}</h3>
+            <span class="text-muted">Cash: {{ cash | usd }}</span>
+        </div>
+    </div>
+
+    <div class="table-glass-container">
+        <table class="table table-glass table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Symbol</th>
+                    <th scope="col">Company Name</th>
+                    <th scope="col" class="text-end">Shares Owned</th>
+                    <th scope="col" class="text-end">Current Price</th>
+                    <th scope="col" class="text-end">Total Valuation</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stock in portfolio %}
+                    <tr>
+                        <td><strong>{{ stock.symbol }}</strong></td>
+                        <td class="text-secondary">{{ stock.name }}</td>
+                        <td class="text-end font-monospace">{{ stock.shares }}</td>
+                        <td class="text-end font-monospace">{{ stock.price | usd }}</td>
+                        <td class="text-end font-monospace text-info">{{ stock.total | usd }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <p class="mb-0">Your portfolio is currently empty.</p>
+                            <a href="/buy" class="btn btn-primary btn-sm mt-3">Buy First Stock</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                <tr class="table-dark-overlay">
+                    <td colspan="4" class="text-end text-secondary fw-semibold">Available Balance:</td>
+                    <td class="text-end font-monospace fw-semibold">{{ cash | usd }}</td>
+                </tr>
+                <tr class="table-dark-overlay">
+                    <td colspan="4" class="text-end text-info fw-bold">Aggregate Portfolio Value:</td>
+                    <td class="text-end font-monospace fw-bold text-info fs-5">{{ total | usd }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

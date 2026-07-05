@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Buy
+{% endblock %}
+
+{% block main %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card-glass">
+                <h2 class="text-center mb-4">Acquire <span class="accent-color">Shares</span></h2>
+                <form action="/buy" method="post">
+                    <div class="mb-3">
+                        <label for="symbol" class="form-label text-muted-custom">Stock Symbol</label>
+                        <input autocomplete="off" autofocus class="form-control" id="symbol" name="symbol" placeholder="e.g., AAPL, TSLA" type="text" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="shares" class="form-label text-muted-custom">Quantity of Shares</label>
+                        <input class="form-control" id="shares" name="shares" min="1" placeholder="Positive integer" type="number" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" type="submit">Place Purchase Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

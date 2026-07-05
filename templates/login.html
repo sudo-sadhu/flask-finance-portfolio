@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card-glass">
+                <h2 class="text-center mb-4"><span class="accent-color">Welcome</span> Back</h2>
+                <form action="/login" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label text-muted-custom">Username</label>
+                        <input autocomplete="off" autofocus class="form-control" id="username" name="username" placeholder="Enter username" type="text" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label text-muted-custom">Password</label>
+                        <input class="form-control" id="password" name="password" placeholder="Enter password" type="password" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" type="submit">Log In</button>
+                    </div>
+                </form>
+                <div class="text-center mt-4 text-muted">
+                    Don't have an account? <a href="/register" class="text-info text-decoration-none">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

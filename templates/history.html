@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Transaction History
+{% endblock %}
+
+{% block main %}
+    <div class="row mb-4">
+        <div class="col">
+            <h2>Transaction <span class="accent-color">Ledger</span></h2>
+            <p class="text-secondary">Full historical record of all your buy and sell operations.</p>
+        </div>
+    </div>
+
+    <div class="table-glass-container">
+        <table class="table table-glass table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Transaction Date</th>
+                    <th scope="col">Symbol</th>
+                    <th scope="col" class="text-end">Type</th>
+                    <th scope="col" class="text-end">Shares</th>
+                    <th scope="col" class="text-end">Share Price</th>
+                    <th scope="col" class="text-end">Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tx in transactions %}
+                    <tr>
+                        <td class="text-secondary font-monospace">{{ tx.transacted }}</td>
+                        <td><strong>{{ tx.symbol }}</strong></td>
+                        <td class="text-end">
+                            {% if tx.shares > 0 %}
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">BUY</span>
+                            {% else %}
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1">SELL</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end font-monospace">
+                            {% if tx.shares > 0 %}
+                                {{ tx.shares }}
+                            {% else %}
+                                {{ -tx.shares }}
+                            {% endif %}
+                        </td>
+                        <td class="text-end font-monospace">{{ tx.price | usd }}</td>
+                        <td class="text-end font-monospace {% if tx.shares > 0 %}text-danger{% else %}text-success{% endif %}">
+                            {% if tx.shares > 0 %}
+                                -{{ (tx.shares * tx.price) | usd }}
+                            {% else %}
+                                +{{ (-tx.shares * tx.price) | usd }}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            No transactions recorded on this account yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

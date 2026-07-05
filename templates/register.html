@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card-glass">
+                <h2 class="text-center mb-4">Create <span class="accent-color">Account</span></h2>
+                <form action="/register" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label text-muted-custom">Username</label>
+                        <input autocomplete="off" autofocus class="form-control" id="username" name="username" placeholder="Choose username" type="text" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label text-muted-custom">Password</label>
+                        <input class="form-control" id="password" name="password" placeholder="Create password" type="password" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="confirmation" class="form-label text-muted-custom">Confirm Password</label>
+                        <input class="form-control" id="confirmation" name="confirmation" placeholder="Confirm password" type="password" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" type="submit">Create Account</button>
+                    </div>
+                </form>
+                <div class="text-center mt-4 text-muted">
+                    Already have an account? <a href="/login" class="text-info text-decoration-none">Log in here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
