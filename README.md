@@ -18,6 +18,11 @@ A full-stack MVC stock trading simulation application. Users can register profil
 
 ---
 
+## ⚖️ Architectural Design Decisions & Trade-offs
+- **Bypassing Heavy ORMs (Why not SQLAlchemy?)**: In production systems, Object-Relational Mappers (ORMs) like SQLAlchemy are standard to accelerate development speed. For this reference implementation, ORMs were intentionally bypassed to demonstrate a **deep, fundamental mastery of raw SQL query compilation**. This choice highlights manual management of transactional consistency, explicit relational design, schema design, and direct mitigation of SQL Injection vulnerabilities via parameterized statement queries (`db.execute("SELECT ... WHERE user_id = ?", user_id)`) from scratch.
+
+---
+
 ## 🛠️ Technology Stack
 - **Backend**: Python, Flask, Flask-Session, SQLite3
 - **Frontend**: HTML5, CSS3, Jinja2, Bootstrap 5
